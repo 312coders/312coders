@@ -1,3 +1,115 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+:root {
+  --blue: #41b6e6;
+  --red: #e4002b;
+  --navy: #0b2536;
+  --white: #fff;
+  --head: "Anton", Impact, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; font: 17px/1.55 "Figtree Variable", system-ui, sans-serif; color: var(--navy); background: var(--white); overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2 { font-family: var(--head); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 8vw, 5.5rem); }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
+h3 { font-size: 1.15rem; line-height: 1.3; }
+.lead { font-size: 1.15rem; max-width: 36em; margin-top: 14px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: 20px; }
+button, .button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px;
+  font: 700 1rem/1 "Figtree Variable", system-ui, sans-serif; text-decoration: none; color: var(--white);
+  background: var(--red); border: 0; border-radius: 6px; cursor: pointer;
+}
+button:hover, .button:hover { background: #b90023; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.directory :focus-visible, footer :focus-visible { outline-color: var(--white); }
+
+header { background: var(--blue); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+header img { width: 76px; height: auto; }
+nav { display: flex; gap: clamp(4px, 2vw, 20px); }
+nav a { padding: 12px 6px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+nav a:hover { text-decoration: underline; }
+
+.hero { background: var(--blue); padding-block: 12px 56px; }
+.hero .wrap { display: grid; gap: 24px; }
+.hero img { width: 100%; height: auto; border-radius: 8px; }
+.signup { background: var(--white); border-radius: 8px; padding: 24px; }
+.signup h2 { font-size: 1.75rem; }
+.signup p { margin-top: 8px; }
+.signup label { display: block; font-weight: 600; margin-top: 16px; }
+.signup .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.signup input[type="email"] { flex: 1 1 200px; min-height: 48px; padding: 0 14px; font: inherit; color: inherit; background: var(--white); border: 2px solid var(--navy); border-radius: 6px; }
+.signup .row button { flex: 1 0 auto; }
+.signup .check { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 400; margin-top: 8px; }
+.check input { width: 22px; height: 22px; flex: none; accent-color: var(--red); }
+.note { font-weight: 600; color: #b90023; }
+.note:empty { display: none; }
+
+.pillars { padding-block: 64px; }
+.pillars .wrap { display: grid; gap: 40px; }
+.pillars p { margin-top: 10px; }
+.star { width: 44px; height: 44px; margin-bottom: 14px; fill: var(--red); }
+
+.directory { background: var(--navy); color: var(--white); padding-block: 72px; }
+.directory h2 { max-width: 18em; }
+.sides { display: grid; gap: 40px; margin-top: 36px; }
+.open-spot { background: var(--white); color: var(--navy); border-radius: 8px; padding: 28px; }
+.open-spot h3 { font: 400 1.75rem/1.1 var(--head); }
+.open-spot dl { margin: 16px 0 24px; }
+.open-spot dl div { padding: 10px 0; border-bottom: 1px solid #c9dbe5; }
+dt { font-weight: 700; }
+.hire h3 { color: var(--blue); }
+.hire p { margin: 8px 0 28px; }
+.members { display: grid; gap: 16px; margin-top: 36px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.members li { background: var(--white); color: var(--navy); border-radius: 8px; padding: 22px; }
+
+.places { padding-block: 72px; }
+.places .wrap { display: grid; gap: 28px; }
+.places ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.places button { min-height: 44px; padding: 0 14px; font-weight: 500; color: var(--navy); background: #e3f4fb; }
+.places button:hover, .places button[aria-pressed="true"] { background: var(--red); color: var(--white); }
+.places svg { width: 100%; height: auto; border-radius: 8px; }
+.places .now { font-weight: 700; font-size: 1.15rem; }
+.land { fill: #eef6fa; }
+.lake { fill: var(--blue); }
+.places line { stroke: var(--white); stroke-width: 5; }
+.places text { font: 500 15px "Figtree Variable", sans-serif; fill: #47606f; }
+.places .lake-name { font: 400 22px var(--head); fill: var(--navy); }
+.places circle { fill: var(--navy); stroke: var(--white); stroke-width: 3; cursor: pointer; }
+.places circle.on { fill: var(--red); }
+
+.photos { display: grid; grid-template-columns: repeat(2, 1fr); }
+.photos img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+footer { background: var(--red); color: var(--white); padding-block: 56px; }
+footer .wrap { display: grid; gap: 32px; }
+footer p { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; }
+footer a { padding: 10px 0; }
+
+@media (min-width: 860px) {
+  .hero { padding-block: 24px 72px; }
+  .hero .wrap { grid-template-columns: 5fr 6fr; column-gap: 48px; align-items: center; }
+  .hero img { grid-column: 2; grid-row: 1 / span 2; height: 100%; object-fit: cover; }
+  .pillars .wrap { grid-template-columns: repeat(3, 1fr); }
+  .sides { grid-template-columns: 1fr 1fr; column-gap: 64px; }
+  .places .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: center; }
+  .places .now { display: none; }
+  .photos { grid-template-columns: repeat(4, 1fr); }
+  footer .wrap { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 859px) {
+  .places button { padding: 0 11px; font-size: .92rem; }
+  .places text { font-size: 21px; }
+  .places .lake-name { font-size: 26px; }
+  .places .now { order: 1; }
+  .places svg { order: 0; }
+  .places .wrap > div { display: contents; }
+  .places ul { order: 2; margin-top: 0; }
+  .places h2, .places .lead { order: -1; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
