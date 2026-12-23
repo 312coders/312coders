@@ -6,10 +6,32 @@
       "**/.*",
       "**/node_modules/**"
     ],
-    "rewrites": [
+    "redirects": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/about",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/community",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/discord",
+        "destination": "/",
+        "type": 301
+      }
+    ],
+    "headers": [
+      {
+        "source": "/assets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
       }
     ]
   }

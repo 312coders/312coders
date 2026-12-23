@@ -84,7 +84,7 @@ dt { font-weight: 700; }
 .places circle.on { fill: var(--red); }
 
 .photos { display: grid; grid-template-columns: repeat(2, 1fr); }
-.photos img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.photos img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 
 footer { background: var(--red); color: var(--white); padding-block: 56px; }
 footer .wrap { display: grid; gap: 32px; }
@@ -109,7 +109,15 @@ footer a { padding: 10px 0; }
   .places .now { order: 1; }
   .places svg { order: 0; }
   .places .wrap > div { display: contents; }
-  .places ul { order: 2; margin-top: 0; }
+  .places ul {
+    order: 2; margin: 0 -20px; padding: 4px 20px 12px; display: grid; grid-auto-flow: column; grid-auto-columns: max-content;
+    grid-template-rows: repeat(3, auto); justify-content: start; overflow-x: auto;
+  }
+  .places ul button { white-space: nowrap; width: 100%; min-width: max-content; }
+  .places circle { r: 12px; }
+  .places circle.on { r: 18px; }
   .places h2, .places .lead { order: -1; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 359px) { nav a { font-size: .92rem; padding-inline: 3px; } .signup, .open-spot { padding: 20px; } }
+@media (min-width: 640px) and (max-width: 859px) { .pillars .wrap { grid-template-columns: repeat(3, 1fr); gap: 28px; } .sides { grid-template-columns: 1fr 1fr; } }

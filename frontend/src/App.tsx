@@ -3,12 +3,13 @@ import PlacesMap from "./components/PlacesMap";
 import Signup from "./components/Signup";
 import Star from "./components/Star";
 import { crew } from "./data/crew";
-import cheers from "./assets/cheers.jpg";
-import climbing from "./assets/climbing.jpg";
-import group from "./assets/group.jpg";
-import laptops from "./assets/laptops.jpg";
-import logo from "./assets/logo.png";
-import table from "./assets/table.jpg";
+import cheers from "./assets/cheers.webp";
+import climbing from "./assets/climbing.webp";
+import group720 from "./assets/group-720.webp";
+import group from "./assets/group.webp";
+import laptops from "./assets/laptops.webp";
+import logo from "./assets/logo.webp";
+import table from "./assets/table.webp";
 
 const pillars = [
   { name: "Connect", text: "Meet other Chicago coders and designers in person. Say what you need, say what you can help with, and see who's in the room." },
@@ -28,7 +29,7 @@ function App() {
     <>
       <header>
         <div className="wrap">
-          <a href="#top" aria-label="312 Coders, top of page"><img src={logo} alt="312 Coders" /></a>
+          <a href="#top" aria-label="312 Coders, top of page"><img src={logo} alt="312 Coders" width="152" height="153" /></a>
           <nav aria-label="Main">
             <a href="#next-event">Next event</a>
             <a href="#directory">Hire local</a>
@@ -43,10 +44,18 @@ function App() {
             <div>
               <h1>Code, 312 style</h1>
               <p className="lead">
-                A casual meetup for Chicago coders and web designers. Show what you're building, meet good people, and help each other find work.
+                A casual Chicago coding meetup for developers and web designers. Show what you're building, meet good people, and help each other find work.
               </p>
             </div>
-            <img src={group} alt="A big group of 312 Coders members posing together at a meetup" width="1170" height="640" />
+            <img
+              src={group}
+              srcSet={`${group720} 720w, ${group} 1170w`}
+              sizes="(min-width: 860px) 1130px, calc(100vw - 40px)"
+              alt="A big group of 312 Coders members posing together at a meetup"
+              width="1170"
+              height="640"
+              {...{ fetchpriority: "high" }} // React 18 has no typed prop for this
+            />
             <Signup />
           </div>
         </section>
@@ -67,7 +76,7 @@ function App() {
         <PlacesMap />
 
         <section className="photos" aria-label="Photos from past meetups">
-          {photos.map((p) => <img key={p.src} src={p.src} alt={p.alt} loading="lazy" style={{ objectPosition: p.position }} />)}
+          {photos.map((p) => <img key={p.src} src={p.src} alt={p.alt} width="520" height="520" loading="lazy" style={{ objectPosition: p.position }} />)}
         </section>
       </main>
 
