@@ -2,6 +2,7 @@ import Directory from "./components/Directory";
 import PlacesMap from "./components/PlacesMap";
 import Signup from "./components/Signup";
 import Star from "./components/Star";
+import { INTERVIEW_FORM_URL } from "./config";
 import { crew } from "./data/crew";
 import cheers from "./assets/cheers.webp";
 import climbing from "./assets/climbing.webp";
@@ -13,7 +14,7 @@ import table from "./assets/table.webp";
 
 const pillars = [
   { name: "Connect", text: "Meet other Chicago coders and designers in person. Say what you need, say what you can help with, and see who's in the room." },
-  { name: "Learn", text: "See short demos from members: what they made, the tech they used, and what broke along the way." },
+  { name: "Learn", text: "See short demos from members: what they made, the tech they used, and what broke along the way.", link: { url: INTERVIEW_FORM_URL, label: "Built something? Get interviewed" } },
   { name: "Build", text: "Work on real projects, get feedback on your portfolio, and find people to make things with." },
 ];
 
@@ -67,6 +68,7 @@ function App() {
                 <Star />
                 <h2>{p.name}</h2>
                 <p>{p.text}</p>
+                {p.link && <p><a href={p.link.url}>{p.link.label}</a></p>}
               </div>
             ))}
           </div>
