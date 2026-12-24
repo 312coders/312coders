@@ -9,6 +9,7 @@ import group720 from "./assets/group-720.webp";
 import group from "./assets/group.webp";
 import laptops from "./assets/laptops.webp";
 import table from "./assets/table.webp";
+import { posts } from "./posts";
 
 const pillars = [
   { name: "Connect", text: "Meet other Chicago coders and designers in person. Say what you need, say what you can help with, and see who's in the room." },
@@ -57,6 +58,17 @@ function App() {
               {p.link && <p><a href={p.link.url}>{p.link.label}</a></p>}
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="latest">
+        <div className="wrap">
+          <img src={posts[0].image.src} alt="" width={posts[0].image.width} height={posts[0].image.height} loading="lazy" />
+          <div>
+            <h2><a href={`/blog/${posts[0].slug}/`}>{posts[0].title}</a></h2>
+            <p className="lead">{posts[0].summary}</p>
+            <p><a href="/blog/">More from the blog</a></p>
+          </div>
         </div>
       </section>
 
