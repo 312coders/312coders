@@ -1,0 +1,33 @@
+// Everything that changes between events lives here.
+
+export const NEXT_EVENT = "The next meetup is in the works. Leave your email and we'll tell you when it's coming up.";
+
+export type FormTarget = {
+  // The Google Form's address ending in /formResponse. Leave it empty until `fields` is filled in.
+  action: string;
+  // Our field name -> Google's, which looks like "entry.123456".
+  // To find them: open the form, ⋮ menu, "Get pre-filled link", answer everything, copy the link.
+  fields: Record<string, string>;
+  // The Google page people can use if our own form isn't connected.
+  fallback: string;
+};
+
+const google = (id: string) => `https://docs.google.com/forms/d/e/${id}`;
+
+export const SIGNUP: FormTarget = {
+  action: "",
+  fields: {},
+  fallback: `${google("1FAIpQLSc4iEKDhxnJTrk9HX2P4aKc05QpQwhP4HQOEDZSprO1AWVsaA")}/viewform`,
+};
+
+export const GET_LISTED: FormTarget = {
+  action: "",
+  fields: {},
+  fallback: `${google("1FAIpQLSdbeVugW2oqAGkFBInzpIrqNG4GF4aByKYXA4GRuxXYm1mYGQ")}/viewform`,
+};
+
+export const INTERVIEW: FormTarget = {
+  action: "",
+  fields: {},
+  fallback: `${google("1FAIpQLSfBNJGOIFqScqKTXAj_h-GNsHu19ly2F3VSNHpFmcocFtH6rQ")}/viewform`,
+};

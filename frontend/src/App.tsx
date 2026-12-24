@@ -1,77 +1,81 @@
-import { createContext, useEffect, useState } from "react";
-import { Outlet, RouterProvider, createBrowserRouter, useLocation } from "react-router-dom";
-import About from "./pages/About";
-import Alert from "./components/Alert";
-import Community from "./components/Community";
-import Discord from "./components/Discord";
-import Drawer from "./components/Drawer";
-import Footer from "./components/Footer";
-import Navbar from "./components/Navbar";
-import { AlertContextProvider } from "./hooks/useAlert";
-import Home from "./pages/Home";
+import Directory from "./components/Directory";
+import Layout from "./components/Layout";
+import PlacesMap from "./components/PlacesMap";
+import Signup from "./components/Signup";
+import Star from "./components/Star";
+import climbing from "./assets/climbing.webp";
+import group720 from "./assets/group-720.webp";
+import group from "./assets/group.webp";
+import laptops from "./assets/laptops.webp";
+import { posts } from "./posts";
 
-export const DrawerContext = createContext<any>({} as any);
+const pillars = [
+  { name: "Connect", text: "Meet other Chicago coders and designers in person. Say what you need, say what you can help with, and see who's in the room." },
+  { name: "Learn", text: "See short demos from members: what they made, the tech they used, and what broke along the way.", link: { url: "/interview/", label: "Built something? Get interviewed" } },
+  { name: "Build", text: "Work on real projects, get feedback on your portfolio, and find people to make things with." },
+];
 
-const Layout = () => {
-  const [open, setOpen] = useState(false);
-  const location = useLocation();
-
-  useEffect(() => {
-    if (open) document.body.classList.add('overflow-hidden');
-      else document.body.classList.remove('overflow-hidden');
-  }, [open]);
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [location]);
-
-  return (
-    <AlertContextProvider>
-      <DrawerContext.Provider value={{ open, setOpen }}>
-        { open && <Drawer /> }
-        <Navbar />
-        <main className="pt-16">
-          <Outlet />
-          <Alert />
-        </main>
-      </DrawerContext.Provider>
-      <Footer />
-    </AlertContextProvider>
-  )
-}
-
-const router = createBrowserRouter([
-  {
-    element: <Layout />,
-    children: [
-      {
-        path: "/",
-        element: <Home />,
-      },
-      {
-        path: "/about",
-        element: <About />
-      },
-      {
-        path: "/community",
-        element: <Community />
-      },
-      {
-        path: "/discord",
-        element: <Discord />
-      },
-    ]
-  }
-])
+const photos = [
+  { src: laptops, alt: "Members with laptops around a brewery table" },
+  { src: climbing, position: "bottom", alt: "Members at a climbing gym" },
+];
 
 function App() {
   return (
-    <RouterProvider router={router} />
-  );
-}
+    <Layout>
+      <section className="hero">
+        <div className="wrap">
+          <div>
+            <h1>Code, 312 style</h1>
+            <p className="lead">
+              312 Coders is a very chill Chicago meetup for developers and web designers. We're starting it back up: hang out at a brewery every few months and talk about tech. That's it.
+            </p>
+          </div>
+          <img
+            src={group}
+            srcSet={`${group720} 720w, ${group} 1170w`}
+            sizes="(min-width: 860px) 1130px, calc(100vw - 40px)"
+            alt="A big group of 312 Coders members posing together at a meetup"
+            width="1170"
+            height="640"
+            {...{ fetchpriority: "high" }} // React 18 has no typed prop for this
+          />
+          <Signup />
+        </div>
+      </section>
 
-if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-  document.querySelector('html')?.classList.add('dark');
+      <section className="pillars">
+        <div className="wrap">
+          {pillars.map((p) => (
+            <div key={p.name}>
+              <Star />
+              <h2>{p.name}</h2>
+              <p>{p.text}</p>
+              {p.link && <p><a href={p.link.url}>{p.link.label}</a></p>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="latest">
+        <div className="wrap">
+          {posts.slice(0, 2).map((p) => (
+            <div key={p.slug}>
+              <h2><a href={`/blog/${p.slug}/`}>{p.title}</a></h2>
+              <p>{p.summary}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <Directory />
+      <PlacesMap />
+
+      <section className="photos" aria-label="Photos from past meetups">
+        {photos.map((p) => <img key={p.src} src={p.src} alt={p.alt} width="640" height="480" loading="lazy" style={{ objectPosition: p.position }} />)}
+      </section>
+    </Layout>
+  );
 }
 
 export default App;
