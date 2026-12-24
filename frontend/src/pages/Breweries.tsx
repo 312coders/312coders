@@ -39,6 +39,7 @@ function Breweries() {
           {grid(open)}
           <h2>Gone, but we were there</h2>
           {grid(closed)}
+          <p className="hint">Logos belong to each place. We're just fans.</p>
         </div>
       </section>
       <section className="picks scoring">
