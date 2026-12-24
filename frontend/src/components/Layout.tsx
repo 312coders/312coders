@@ -56,6 +56,7 @@ function Layout({ children }: { children: ReactNode }) {
           <p className="binary" role="img" aria-label="312 in binary is 100111000">
             <span>312 =</span> {[..."100111000"].map((d, i) => <b key={i}>{d}</b>)}
           </p>
+          <p className="est">Est. 2023 in Chicago</p>
           <small>
             Run by Michael Jaurigue of <a href="https://mapdropdigital.com/">MapDrop Digital</a>, which builds websites for small businesses and nonprofits.
           </small>
