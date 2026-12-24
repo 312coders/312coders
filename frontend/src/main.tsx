@@ -1,4 +1,4 @@
-import "@fontsource/anton/latin-400.css";
+import "@fontsource/handjet/latin-800.css";
 import "@fontsource-variable/figtree";
 import { hydrateRoot, createRoot } from "react-dom/client";
 import "./index.css";

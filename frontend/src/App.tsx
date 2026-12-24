@@ -1,7 +1,9 @@
+import Decode from "./components/Decode";
 import Directory from "./components/Directory";
 import Layout from "./components/Layout";
 import PlacesMap from "./components/PlacesMap";
 import Signup from "./components/Signup";
+import Skyline from "./components/Skyline";
 import Star from "./components/Star";
 import climbing from "./assets/climbing.webp";
 import group720 from "./assets/group-720.webp";
@@ -26,7 +28,7 @@ function App() {
       <section className="hero">
         <div className="wrap">
           <div>
-            <h1>Code, 312 style</h1>
+            <h1><Decode text="Code, 312 style" /></h1>
             <p className="lead">
               312 Coders is a very chill Chicago meetup for developers and web designers. We're starting it back up: hang out at a brewery every few months and talk about tech. That's it.
             </p>
@@ -42,6 +44,7 @@ function App() {
           />
           <Signup />
         </div>
+        <Skyline />
       </section>
 
       <section className="pillars">
@@ -49,7 +52,7 @@ function App() {
           {pillars.map((p) => (
             <div key={p.name}>
               <Star />
-              <h2>{p.name}</h2>
+              <h2><Decode text={p.name} /></h2>
               <p>{p.text}</p>
               {p.link && <p><a href={p.link.url}>{p.link.label}</a></p>}
             </div>

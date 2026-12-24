@@ -7,7 +7,7 @@ function Layout({ children }: { children: ReactNode }) {
     <>
       <header>
         <div className="wrap">
-          <a href="/" aria-label="312 Coders, home"><img src={logo} alt="312 Coders" width="152" height="153" /></a>
+          <a href="/" className="home" aria-label="312 Coders, home"><img src={logo} alt="312 Coders" width="152" height="153" /></a>
           <nav aria-label="Main">
             <a href="/#next-event">Next event</a>
             <a href="/#directory">Hire local</a>
@@ -38,6 +38,7 @@ function Layout({ children }: { children: ReactNode }) {
           </div>
           <small>
             Run by Michael Jaurigue of <a href="https://mapdropdigital.com/">MapDrop Digital</a>, which builds websites for small businesses and nonprofits.
+            <span className="ps">P.S. 312 in binary is 100111000.</span>
           </small>
         </div>
       </footer>
