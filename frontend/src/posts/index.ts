@@ -1,4 +1,4 @@
-import toast from "../assets/meetup-toast.webp";
+import laptops from "../assets/meetup-laptops.webp";
 
 // The blog. To add a post: add it here (newest first), write its page in src/posts, and add that page to src/pages.tsx.
 export type Post = {
@@ -15,10 +15,10 @@ export const meetupGuide: Post = {
   summary: "Python, Ruby, Go, databases, civic tech, or just coffee and laptops. Who each group is for, when they meet, and what's coming up.",
   date: "2026-12-24",
   image: {
-    src: toast,
-    alt: "312 Coders members toasting with wrapped sandwiches over their laptops",
-    width: 889,
-    height: 590,
+    src: laptops,
+    alt: "312 Coders members around a table with their laptops open",
+    width: 575,
+    height: 400,
     share: "/blog/chicago-coding-meetups.jpg",
   },
 };

@@ -125,8 +125,8 @@ dt { font-weight: 700; }
 
 .latest, .blog-top { background: var(--blue); }
 .latest { padding-block: 56px; }
-.latest .wrap, .post-top .wrap { display: grid; gap: 28px; }
-.latest img, .post-top img { width: 100%; height: auto; border-radius: 8px; }
+.post-top .wrap { display: grid; gap: 28px; }
+.post-top img { width: 100%; height: auto; border-radius: 8px; }
 .latest .lead + p { margin-top: 16px; font-weight: 600; }
 .latest h2 a, .post-list h2 a, .dates h3 a, .groups h3 a { text-decoration-thickness: 2px; }
 .blog-top { padding-block: 16px 48px; }
@@ -164,7 +164,7 @@ dt { font-weight: 700; }
 .post-signup .wrap { display: grid; gap: 28px; }
 
 .photos { display: grid; grid-template-columns: repeat(2, 1fr); }
-.photos img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 
 footer { background: var(--red); color: var(--white); padding-block: 56px; }
 footer .wrap { display: grid; gap: 32px; }
@@ -183,7 +183,7 @@ footer a { padding: 10px 0; }
   .sides { grid-template-columns: 1fr 1fr; column-gap: 64px; }
   .places .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: center; }
   .places .now { display: none; }
-  .latest .wrap, .post-top .wrap, .post-signup .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: center; }
+  .post-top .wrap, .post-signup .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: center; }
   .blog-top { padding-block: 24px 64px; }
   .post-list li { grid-template-columns: 5fr 6fr; column-gap: 48px; align-items: center; }
   .picks dl { grid-template-columns: repeat(3, 1fr); column-gap: 40px; }
@@ -191,7 +191,6 @@ footer a { padding: 10px 0; }
   .dates time { font-size: 2.25rem; }
   .dates li > p { grid-column: auto; }
   .groups li { grid-template-columns: 4fr 7fr; column-gap: 48px; }
-  .photos { grid-template-columns: repeat(4, 1fr); }
   footer .wrap { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 859px) {

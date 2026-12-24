@@ -3,12 +3,10 @@ import Layout from "./components/Layout";
 import PlacesMap from "./components/PlacesMap";
 import Signup from "./components/Signup";
 import Star from "./components/Star";
-import cheers from "./assets/cheers.webp";
 import climbing from "./assets/climbing.webp";
 import group720 from "./assets/group-720.webp";
 import group from "./assets/group.webp";
 import laptops from "./assets/laptops.webp";
-import table from "./assets/table.webp";
 import { posts } from "./posts";
 
 const pillars = [
@@ -19,9 +17,7 @@ const pillars = [
 
 const photos = [
   { src: laptops, alt: "Members with laptops around a brewery table" },
-  { src: climbing, position: "right", alt: "Members at a climbing gym" },
-  { src: cheers, alt: "Members toasting with wrapped sandwiches over their laptops" },
-  { src: table, alt: "Members having dinner together at a long table" },
+  { src: climbing, position: "bottom", alt: "Members at a climbing gym" },
 ];
 
 function App() {
@@ -63,7 +59,6 @@ function App() {
 
       <section className="latest">
         <div className="wrap">
-          <img src={posts[0].image.src} alt="" width={posts[0].image.width} height={posts[0].image.height} loading="lazy" />
           <div>
             <h2><a href={`/blog/${posts[0].slug}/`}>{posts[0].title}</a></h2>
             <p className="lead">{posts[0].summary}</p>
@@ -76,7 +71,7 @@ function App() {
       <PlacesMap />
 
       <section className="photos" aria-label="Photos from past meetups">
-        {photos.map((p) => <img key={p.src} src={p.src} alt={p.alt} width="520" height="520" loading="lazy" style={{ objectPosition: p.position }} />)}
+        {photos.map((p) => <img key={p.src} src={p.src} alt={p.alt} width="640" height="480" loading="lazy" style={{ objectPosition: p.position }} />)}
       </section>
     </Layout>
   );
