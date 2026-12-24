@@ -135,7 +135,6 @@ dt { font-weight: 700; }
 .spot h3 { font: var(--head-weight) 1.75rem/1 var(--head); }
 .coaster { flex: none; display: grid; place-items: center; width: 84px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; font: var(--head-weight) 2.3rem/1 var(--head); color: var(--navy); background: var(--white); border: 3px solid var(--navy); box-shadow: inset 0 0 0 5px var(--white), inset 0 0 0 8px var(--blue); }
 .coaster img { width: 70%; height: 70%; object-fit: contain; }
-.sample { width: fit-content; padding: 4px 10px; font-weight: 700; color: var(--white); background: var(--red); border-radius: 4px; }
 .rating { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-weight: 600; }
 .stars { display: flex; gap: 6px; }
 .stars > span { position: relative; width: 34px; height: 34px; }

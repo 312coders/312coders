@@ -1,4 +1,4 @@
-import { SAMPLE, type Place } from "../data/places";
+import type { Place } from "../data/places";
 import Coaster from "./Coaster";
 import Star from "./Star";
 
@@ -27,11 +27,10 @@ function SpotCard({ place }: { place: Place }) {
                 <span key={i} style={{ "--fill": `${Math.min(1, Math.max(0, r.stars - i)) * 100}%` } as React.CSSProperties}><Star /><Star /></span>
               ))}
             </span>
-            <span>{r.stars} out of 5, from {r.by}</span>
+            <span>{r.rough ? `About ${r.stars} out of 5, a rough score from ${r.by}` : `${r.stars} out of 5, from ${r.by}`}</span>
           </div>
           {r.canWork !== undefined && <p className="can-work">Can you work here? <strong>{r.canWork ? "Yes" : "No"}</strong></p>}
           {r.canTalk !== undefined && <p className="can-work">Easy to talk? <strong>{r.canTalk ? "Yes" : "No"}</strong></p>}
-          {SAMPLE && r.scores && <p className="sample">Below is an example, not real scores</p>}
           {r.scores && (
             <dl className="meters">
               {meters.map(([key, label]) => (
