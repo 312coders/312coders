@@ -38,11 +38,6 @@ function Directory() {
               <p>
                 The list opens once the first members are in. You'll pick who fits and see their work.
               </p>
-              <h3>Need a website or local SEO now?</h3>
-              <p>
-                <a href="https://mapdropdigital.com/contact/">MapDrop Digital</a> works with small businesses and
-                nonprofits. It's run by Michael Jaurigue, who also organizes 312 Coders.
-              </p>
             </div>
           </div>
         )}

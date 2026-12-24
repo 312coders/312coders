@@ -61,7 +61,7 @@ function Breweries() {
       </section>
       <dialog ref={dialog} onClose={() => setPicked(null)} onClick={(e) => e.target === dialog.current && dialog.current?.close()} aria-label={picked?.name}>
         {picked && <SpotCard place={picked} />}
-        <button type="button" onClick={() => dialog.current?.close()}>Close</button>
+        <div className="dialog-foot"><button type="button" onClick={() => dialog.current?.close()}>Close</button></div>
       </dialog>
     </Layout>
   );

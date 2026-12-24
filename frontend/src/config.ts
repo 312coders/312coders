@@ -1,6 +1,6 @@
 // Everything that changes between events lives here.
 
-export const NEXT_EVENT = "The next meetup is in the works. Leave your email and we'll tell you when it's coming up.";
+export const NEXT_EVENT = "The next meetup is in the works. Leave your email and we'll tell you when it's coming up. It's free to come. You just buy your own beer.";
 
 // Where breweries and bars reach us. Opens an email with the questions filled in. Swap in a Google Form link any time.
 export const INVITE = `mailto:312coders@gmail.com?subject=${encodeURIComponent("Come to our place next")}&body=${encodeURIComponent(

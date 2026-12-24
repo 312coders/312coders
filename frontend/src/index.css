@@ -160,10 +160,10 @@ dt { font-weight: 700; }
 .coaster-section h2 + .coasters .coaster { background: #dbe4e9; box-shadow: none; border-style: dashed; }
 @media (prefers-reduced-motion: no-preference) { .coasters button:hover .coaster { transform: rotate(-14deg) scale(1.05); } }
 .scoring { background: #e3f4fb; }
-dialog { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0 0 20px; border: 0; border-radius: 8px; background: var(--white); color: var(--navy); }
+dialog { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 8px; background: var(--white); color: var(--navy); }
 dialog::backdrop { background: rgb(11 37 54 / .7); }
 dialog .spot { border: 0; }
-dialog > button { position: sticky; bottom: 0; margin-left: 24px; box-shadow: 0 0 0 8px var(--white); }
+.dialog-foot { position: sticky; bottom: 0; padding: 12px 24px 16px; background: var(--white); border-top: 1px solid #c9dbe5; }
 
 .latest, .blog-top { background: var(--blue); }
 .latest { padding-block: 56px; }
