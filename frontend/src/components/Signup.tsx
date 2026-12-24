@@ -13,6 +13,18 @@ function Signup() {
     send(answers);
   }
 
+  // Until the form's fields are mapped in config.ts, send people to Google's own page, which works.
+  if (!SIGNUP.action) {
+    return (
+      <div className="signup" id="next-event">
+        <h2>Want to come to the next one?</h2>
+        <p>{NEXT_EVENT}</p>
+        <p><a className="button" href={SIGNUP.fallback}>Put me on the list</a></p>
+        <p className="hint">Opens a two-question Google Form.</p>
+      </div>
+    );
+  }
+
   if (status === "done") {
     return (
       <div className="signup" id="next-event" role="status">

@@ -17,6 +17,7 @@ function GetListed() {
       target={GET_LISTED}
       title="Get listed"
       lead="Chicago coder or web designer, and open to work? Put yourself where local people are looking."
+      asks="We'll ask what you do, the tools you like, where people can see your work, and what you're looking for."
       button="Add me to the list"
       doneTitle="Got it, thank you"
       doneText="We'll look it over and email you if we have a question. If you ever want to come off the list, write to 312coders@gmail.com."

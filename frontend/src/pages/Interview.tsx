@@ -8,6 +8,7 @@ function Interview() {
       target={INTERVIEW}
       title="Tell us what you built"
       lead="Finished, half-broken, made for your mom's bakery: it all counts. Answer in your own words, and skip any question that doesn't fit."
+      asks="Only your name, email and one sentence about what you built are required. The rest is up to you: why you made it, what broke, and what you're proud of."
       button="Send my answers"
       doneTitle="Thanks for sharing it"
       doneText="We'll write it up and email you the exact post before anything goes up, along with a link to upload a photo."

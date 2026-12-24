@@ -41,6 +41,7 @@ nav a:hover { text-decoration: underline; }
 .signup { background: var(--white); border-radius: 8px; padding: 24px; }
 .signup h2 { font-size: 1.75rem; }
 .signup p { margin-top: 8px; }
+.signup p:has(.button) { margin-top: 18px; }
 .signup label { display: block; font-weight: 600; margin-top: 16px; }
 .signup .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .signup .input { flex: 1 1 200px; width: auto; }

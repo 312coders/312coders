@@ -9,6 +9,7 @@ type Props = {
   title: string;
   lead: string;
   button: string;
+  asks: string; // what the form asks, shown when people go to Google's version
   doneTitle: string;
   doneText: string;
   aside: ReactNode;
@@ -24,7 +25,7 @@ function checkGroups(form: HTMLFormElement) {
   });
 }
 
-function FormPage({ target, title, lead, button, doneTitle, doneText, aside, children, onAnswers }: Props) {
+function FormPage({ target, title, lead, button, asks, doneTitle, doneText, aside, children, onAnswers }: Props) {
   const { status, send } = useGoogleForm(target);
   const form = useRef<HTMLFormElement>(null);
   const done = useRef<HTMLHeadingElement>(null);
@@ -46,7 +47,14 @@ function FormPage({ target, title, lead, button, doneTitle, doneText, aside, chi
       </section>
       <section className="form-body">
         <div className="wrap">
-          {status === "done" ? (
+          {!target.action ? (
+            <div className="panel">
+              <h2>It takes a few minutes</h2>
+              <p className="lead">{asks}</p>
+              <a className="button" href={target.fallback}>Open the form</a>
+              <p className="hint">It opens in Google Forms. You don't need a Google account.</p>
+            </div>
+          ) : status === "done" ? (
             <div className="panel">
               <h2 ref={done} tabIndex={-1}>{doneTitle}</h2>
               <p className="lead">{doneText}</p>
