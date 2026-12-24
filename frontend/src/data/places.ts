@@ -3,6 +3,7 @@ export interface Review {
   stars: number; // out of 5, decimals are fine
   by: string; // "Michael", or "12 members" once it's a group average
   canWork?: boolean;
+  canTalk?: boolean; // easy to hear each other
   scores?: { laptops: number; vibe: number; beer: number; talking: number }; // 0 to 100
   quotes?: { text: string; by: string }[]; // only with the person's okay
   treated?: boolean; // they bought us a round, so the card says so
@@ -23,7 +24,7 @@ export interface Place {
 }
 
 export const places: Place[] = [
-  { name: "Revolution Brewing Taproom", about: "Chicago's largest independent brewery. The taproom is inside the brewery itself.", pick: { beer: "Anti-Hero, the green one", by: "Michael" }, review: { stars: 5, by: "Michael" }, mark: "RB", address: "3340 N Kedzie Ave", url: "https://revbrew.com/visit/brewery", lat: 41.9428, lng: -87.7083 },
+  { name: "Revolution Brewing Taproom", about: "Chicago's largest independent brewery. The taproom is inside the brewery itself.", pick: { beer: "Anti-Hero, the green one", by: "Michael" }, review: { stars: 5, by: "Michael", canWork: true, canTalk: true }, mark: "RB", address: "3340 N Kedzie Ave", url: "https://revbrew.com/visit/brewery", lat: 41.9428, lng: -87.7083 },
   { name: "Metropolitan Brewing", about: "Known for its German-style lagers. It closed in 2023.", mark: "MB", address: "3057 N Rockwell St", closed: true, lat: 41.9362, lng: -87.6943 },
   { name: "Navigator Taproom", about: "You poured your own beer from a wall of taps. It has closed.", mark: "NT", address: "2211 N Milwaukee Ave", closed: true, lat: 41.9214, lng: -87.6975 },
   { name: "Ravinia Brewing Company", about: "A Logan Square taproom that also did tacos. It closed in 2024.", mark: "RV", address: "2601 W Diversey Ave", closed: true, lat: 41.9319, lng: -87.6969 },
@@ -51,7 +52,7 @@ export const places: Place[] = [
 export const SAMPLE = import.meta.env.VITE_SAMPLE === "1";
 if (SAMPLE) {
   places[0].review = {
-    ...places[0].review!, canWork: true, scores: { laptops: 80, vibe: 95, beer: 90, talking: 65 },
+    ...places[0].review!, scores: { laptops: 90, vibe: 95, beer: 90, talking: 90 },
     quotes: [{ text: "A member's real words go here.", by: "Name, what they do" }],
   };
 }

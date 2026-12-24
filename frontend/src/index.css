@@ -142,6 +142,7 @@ dt { font-weight: 700; }
 .rating .star { position: absolute; inset: 0; width: 34px; height: 34px; margin: 0; fill: #cfdde5; }
 .rating .star + .star { fill: var(--red); clip-path: inset(0 calc(100% - var(--fill)) 0 0); }
 .can-work { font-size: 1.15rem; }
+.spot .can-work + .can-work { margin-top: 4px; }
 .meters { display: grid; gap: 12px; }
 .meters div { display: grid; grid-template-columns: 1fr auto; }
 .meters dt { font-weight: 600; }

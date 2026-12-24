@@ -29,8 +29,9 @@ function SpotCard({ place }: { place: Place }) {
             </span>
             <span>{r.stars} out of 5, from {r.by}</span>
           </div>
-          {SAMPLE && <p className="sample">Below is an example, not real scores</p>}
           {r.canWork !== undefined && <p className="can-work">Can you work here? <strong>{r.canWork ? "Yes" : "No"}</strong></p>}
+          {r.canTalk !== undefined && <p className="can-work">Easy to talk? <strong>{r.canTalk ? "Yes" : "No"}</strong></p>}
+          {SAMPLE && <p className="sample">Below is an example, not real scores</p>}
           {r.scores && (
             <dl className="meters">
               {meters.map(([key, label]) => (
