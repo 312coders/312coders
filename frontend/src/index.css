@@ -93,7 +93,8 @@ textarea.input { min-height: 112px; resize: vertical; field-sizing: content; }
 .steps li::before { content: counter(step); position: absolute; left: 0; top: -4px; font: var(--head-weight) 2rem/1.1 var(--head); color: var(--red); }
 
 .pillars { padding-block: 64px; }
-.pillars .wrap { display: grid; gap: 40px; }
+.pillars div.wrap { display: grid; gap: 40px; margin-top: 36px; }
+.pillars h3 { font: var(--head-weight) 2.35rem/1 var(--head); }
 .pillars p { margin-top: 10px; }
 .star { width: 44px; height: 44px; margin-bottom: 14px; fill: var(--red); }
 
@@ -162,7 +163,7 @@ dt { font-weight: 700; }
 dialog { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0 0 20px; border: 0; border-radius: 8px; background: var(--white); color: var(--navy); }
 dialog::backdrop { background: rgb(11 37 54 / .7); }
 dialog .spot { border: 0; }
-dialog > button { margin-left: 24px; }
+dialog > button { position: sticky; bottom: 0; margin-left: 24px; box-shadow: 0 0 0 8px var(--white); }
 
 .latest, .blog-top { background: var(--blue); }
 .latest { padding-block: 56px; }
@@ -245,7 +246,7 @@ footer small { font-size: .95rem; }
   .form-body .wrap { grid-template-columns: 7fr 4fr; column-gap: 56px; align-items: start; }
   .panel { padding: 40px; }
   .form-body aside { position: sticky; top: 32px; padding-top: 32px; }
-  .pillars .wrap { grid-template-columns: repeat(3, 1fr); }
+  .pillars div.wrap { grid-template-columns: repeat(4, 1fr); }
   .sides { grid-template-columns: 1fr 1fr; column-gap: 64px; }
   .places .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: center; }
   .places .now { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: start; }
@@ -281,5 +282,5 @@ footer small { font-size: .95rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (max-width: 359px) { nav a { font-size: .92rem; padding-inline: 3px; } .signup, .open-spot { padding: 20px; } }
-@media (min-width: 640px) and (max-width: 859px) { .pillars .wrap { grid-template-columns: repeat(3, 1fr); gap: 28px; } .sides { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 640px) and (max-width: 859px) { .pillars div.wrap { grid-template-columns: 1fr 1fr; gap: 36px 28px; } .sides { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 519px) { .coasters button { font-size: .92rem; } .coasters .coaster { width: 92px; font-size: 2.6rem; } .wide-only { display: none; } }
