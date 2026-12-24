@@ -20,8 +20,8 @@ export type FormTarget = {
 const google = (id: string) => `https://docs.google.com/forms/d/e/${id}`;
 
 export const SIGNUP: FormTarget = {
-  action: "",
-  fields: {},
+  action: `${google("1FAIpQLSc4iEKDhxnJTrk9HX2P4aKc05QpQwhP4HQOEDZSprO1AWVsaA")}/formResponse`,
+  fields: { email: "entry.924012736", updates: "entry.620781775" },
   fallback: `${google("1FAIpQLSc4iEKDhxnJTrk9HX2P4aKc05QpQwhP4HQOEDZSprO1AWVsaA")}/viewform`,
 };
 

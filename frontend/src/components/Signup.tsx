@@ -9,6 +9,9 @@ function Signup() {
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const answers = new FormData(e.currentTarget);
+    // Only bots fill in the hidden box. Drop those without sending anything.
+    if (answers.get("website")) return;
+    answers.delete("website");
     if (!answers.has("updates")) answers.set("updates", "No");
     send(answers);
   }
@@ -40,13 +43,18 @@ function Signup() {
       <p>{NEXT_EVENT}</p>
       <label htmlFor="email">Your email</label>
       <div className="row">
-        <input className="input" id="email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" />
-        <button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending" : "Let me know"}</button>
+        <input className="input" id="email" name="email" type="email" required autoComplete="email" maxLength={254} placeholder="you@example.com" />
+        <button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending" : "Put me on the list"}</button>
       </div>
       <label className="check" htmlFor="updates">
         <input id="updates" name="updates" value="Yes" type="checkbox" />
         <span>Also send me member spotlights and gigs now and then</span>
       </label>
+      <div className="trap" aria-hidden="true">
+        <label htmlFor="website">Leave this empty</label>
+        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+      <p className="hint">We'll only use it to email you about 312 Coders.</p>
       <FormNote status={status} target={SIGNUP} />
     </form>
   );
