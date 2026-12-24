@@ -30,7 +30,7 @@ function App() {
           <div>
             <h1><Decode text="Code, 312 style" /></h1>
             <p className="lead">
-              312 Coders is a very chill Chicago meetup for developers and web designers. We're starting it back up: hang out at a brewery every few months and talk about tech. That's it.
+              312 Coders is a very chill Chicago meetup for developers and web designers. We go bar hopping, talk about tech, meet good people and have fun. We ran it a few years ago, and now we're starting it back up.
             </p>
           </div>
           <img

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { places } from "../data/places";
+import SpotCard from "./SpotCard";
 
 const W = 600;
 const H = 640;
@@ -29,7 +30,7 @@ function PlacesMap() {
       <div className="wrap">
         <div>
           <h2>{places.length} spots around Chicago so far</h2>
-          <p className="lead">Mostly breweries, one climbing gym, and a coffee bar with pool tables.</p>
+          <p className="lead">Mostly breweries, one climbing gym, and a coffee bar with pool tables. Pick one to see more.</p>
           <ul>
             {places.map((p) => (
               <li key={p.name}>
@@ -37,7 +38,6 @@ function PlacesMap() {
                   type="button"
                   aria-pressed={p.name === active}
                   onClick={() => setActive(p.name)}
-                  onMouseEnter={() => setActive(p.name)}
                 >
                   {p.name}
                 </button>
@@ -70,13 +70,19 @@ function PlacesMap() {
               r={p.name === active ? 15 : 9}
               className={p.name === active ? "on" : ""}
               onClick={() => setActive(p.name)}
-              onMouseEnter={() => setActive(p.name)}
             >
               <title>{p.name}</title>
             </circle>
           ))}
         </svg>
-        <p className="now" aria-live="polite">{active}</p>
+        <div className="now">
+          <SpotCard place={places.find((p) => p.name === active)!} />
+          <aside>
+            <a className="button" href="/breweries/">See every brewery</a>
+            <h3>Want us at your place next?</h3>
+            <p>If you run a brewery or bar in Chicago, <a href="/breweries/#invite-us">invite us over</a>. We'll bring a friendly group.</p>
+          </aside>
+        </div>
       </div>
     </section>
   );

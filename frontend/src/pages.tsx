@@ -1,6 +1,7 @@
 import React from "react";
 import App from "./App";
 import Blog from "./pages/Blog";
+import Breweries from "./pages/Breweries";
 import GetListed from "./pages/GetListed";
 import Interview from "./pages/Interview";
 import { freeClasses, meetupGuide, type Post } from "./posts";
@@ -21,6 +22,11 @@ export const pages: Record<string, PageInfo> = {
     Page: Interview,
     title: "Get interviewed | 312 Coders",
     description: "Built something? Tell 312 Coders about it and we'll share your story with the Chicago coding community.",
+  },
+  breweries: {
+    Page: Breweries,
+    title: "Chicago breweries you can code at | 312 Coders",
+    description: "Can you work from a Chicago brewery? See where 312 Coders has met, with scores for laptops, ambiance, beer and how easy it is to talk.",
   },
   blog: {
     Page: Blog,

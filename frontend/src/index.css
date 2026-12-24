@@ -116,7 +116,10 @@ dt { font-weight: 700; }
 .places button { min-height: 44px; padding: 0 14px; font-weight: 500; color: var(--navy); background: #e3f4fb; }
 .places button:hover, .places button[aria-pressed="true"] { background: var(--red); color: var(--white); }
 .places svg { width: 100%; height: auto; border-radius: 8px; }
-.places .now { font-weight: 700; font-size: 1.15rem; }
+.places .now { display: grid; gap: 20px; justify-items: start; }
+.places .now .spot { width: 100%; }
+.places aside h3 { margin-top: 28px; }
+.places aside p { margin-top: 6px; }
 .land { fill: #eef6fa; }
 .lake { fill: var(--blue); }
 .places line { stroke: var(--white); stroke-width: 5; }
@@ -124,6 +127,42 @@ dt { font-weight: 700; }
 .places .lake-name { font: var(--head-weight) 22px var(--head); fill: var(--navy); }
 .places circle { fill: var(--navy); stroke: var(--white); stroke-width: 3; cursor: pointer; }
 .places circle.on { fill: var(--red); }
+
+.spot { padding: 24px; background: var(--white); color: var(--navy); border: 2px solid var(--navy); border-radius: 8px; }
+.spot > * + * { margin-top: 16px; }
+.spot-top { display: flex; align-items: center; gap: 16px; }
+.spot h3 { font: var(--head-weight) 1.75rem/1 var(--head); }
+.coaster { flex: none; display: grid; place-items: center; width: 84px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; font: var(--head-weight) 2.3rem/1 var(--head); color: var(--navy); background: var(--white); border: 3px solid var(--navy); box-shadow: inset 0 0 0 5px var(--white), inset 0 0 0 8px var(--blue); }
+.coaster img { width: 70%; height: 70%; object-fit: contain; }
+.sample { width: fit-content; padding: 4px 10px; font-weight: 700; color: var(--white); background: var(--red); border-radius: 4px; }
+.rating { display: flex; gap: 6px; }
+.rating span { position: relative; width: 34px; height: 34px; }
+.rating .star { position: absolute; inset: 0; width: 34px; height: 34px; margin: 0; fill: #cfdde5; }
+.rating .star + .star { fill: var(--red); clip-path: inset(0 calc(100% - var(--fill)) 0 0); }
+.can-work { font-size: 1.15rem; }
+.meters { display: grid; gap: 12px; }
+.meters div { display: grid; grid-template-columns: 1fr auto; }
+.meters dt { font-weight: 600; }
+.meters i { grid-column: 1 / -1; height: 14px; margin-top: 4px; background: #dbeaf2; }
+/* Chunky blocks, like the pixel headings */
+.meters b { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--navy) 0 10px, transparent 10px 13px); }
+.spot blockquote { margin-inline: 0; margin-bottom: 0; padding: 16px; background: #e3f4fb; border-radius: 6px; }
+.spot cite { font-style: normal; font-weight: 600; font-size: .95rem; }
+
+.coaster-section { padding-block: 48px 64px; }
+.coaster-section h2 { margin-top: 56px; }
+.coasters { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 24px 8px; }
+.coaster-section h2 + .coasters { margin-top: 24px; }
+.coasters button { flex-direction: column; justify-content: flex-start; gap: 12px; width: 100%; padding: 6px 4px; font-weight: 600; line-height: 1.25; color: var(--navy); background: none; }
+.coasters .coaster { width: 116px; font-size: 3.2rem; transition: transform .25s; }
+.coasters button:hover { background: none; text-decoration: underline; }
+.coaster-section h2 + .coasters .coaster { background: #dbe4e9; box-shadow: none; border-style: dashed; }
+@media (prefers-reduced-motion: no-preference) { .coasters button:hover .coaster { transform: rotate(-14deg) scale(1.05); } }
+.scoring { background: #e3f4fb; }
+dialog { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0 0 20px; border: 0; border-radius: 8px; background: var(--white); color: var(--navy); }
+dialog::backdrop { background: rgb(11 37 54 / .7); }
+dialog .spot { border: 0; }
+dialog > button { margin-left: 24px; }
 
 .latest, .blog-top { background: var(--blue); }
 .latest { padding-block: 56px; }
@@ -209,7 +248,9 @@ footer small { font-size: .95rem; }
   .pillars .wrap { grid-template-columns: repeat(3, 1fr); }
   .sides { grid-template-columns: 1fr 1fr; column-gap: 64px; }
   .places .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: center; }
-  .places .now { display: none; }
+  .places .now { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: start; }
+  .coasters { grid-template-columns: repeat(5, 1fr); }
+  .coasters .coaster { width: 132px; }
   .latest .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; }
   .post-top .wrap, .post-signup .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: center; }
   .blog-top { padding-block: 24px 64px; }
@@ -226,11 +267,11 @@ footer small { font-size: .95rem; }
   .places button { padding: 0 11px; font-size: .92rem; }
   .places text { font-size: 21px; }
   .places .lake-name { font-size: 26px; }
-  .places .now { order: 1; }
+  .places .now { order: 2; }
   .places svg { order: 0; }
   .places .wrap > div { display: contents; }
   .places ul {
-    order: 2; margin: 0 -20px; padding: 4px 20px 12px; display: grid; grid-auto-flow: column; grid-auto-columns: max-content;
+    order: 1; margin: 0 -20px; padding: 4px 20px 12px; display: grid; grid-auto-flow: column; grid-auto-columns: max-content;
     grid-template-rows: repeat(3, auto); justify-content: start; overflow-x: auto;
   }
   .places ul button { white-space: nowrap; width: 100%; min-width: max-content; }
@@ -241,4 +282,4 @@ footer small { font-size: .95rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (max-width: 359px) { nav a { font-size: .92rem; padding-inline: 3px; } .signup, .open-spot { padding: 20px; } }
 @media (min-width: 640px) and (max-width: 859px) { .pillars .wrap { grid-template-columns: repeat(3, 1fr); gap: 28px; } .sides { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 519px) { .wide-only { display: none; } }
+@media (max-width: 519px) { .coasters button { font-size: .92rem; } .coasters .coaster { width: 92px; font-size: 2.6rem; } .wide-only { display: none; } }
