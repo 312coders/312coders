@@ -52,7 +52,7 @@ function Layout({ children }: { children: ReactNode }) {
           <div className="started">
             <h3>People who got this going</h3>
             <Crew />
-            <p className="shout">Shout out to <a href="https://github.com/akist529">Alex Kist</a> and Brian Kleinberg, who also helped out a bunch.</p>
+            <p className="shout">Shout out to <a href="https://github.com/akist529">Alex Kist</a>, Brian Kleinberg and Brad, who also helped out a bunch.</p>
           </div>
           <p className="binary" role="img" aria-label="312 in binary is 100111000">
             <span>312 =</span> {[..."100111000"].map((d, i) => <b key={i}>{d}</b>)}
