@@ -28,7 +28,7 @@ function App() {
           <div>
             <h1>Code, 312 style</h1>
             <p className="lead">
-              A casual Chicago coding meetup for developers and web designers. Show what you're building, meet good people, and help each other find work.
+              312 Coders is a very chill Chicago meetup for developers and web designers. We're starting it back up: hang out at a brewery every few months and talk about tech. That's it.
             </p>
           </div>
           <img
@@ -59,11 +59,12 @@ function App() {
 
       <section className="latest">
         <div className="wrap">
-          <div>
-            <h2><a href={`/blog/${posts[0].slug}/`}>{posts[0].title}</a></h2>
-            <p className="lead">{posts[0].summary}</p>
-            <p><a href="/blog/">More from the blog</a></p>
-          </div>
+          {posts.slice(0, 2).map((p) => (
+            <div key={p.slug}>
+              <h2><a href={`/blog/${p.slug}/`}>{p.title}</a></h2>
+              <p>{p.summary}</p>
+            </div>
+          ))}
         </div>
       </section>
 

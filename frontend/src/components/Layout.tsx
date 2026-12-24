@@ -36,6 +36,9 @@ function Layout({ children }: { children: ReactNode }) {
             <h3>People who got this going</h3>
             <p>{crew.map((c) => <a key={c.name} href={c.url}>{c.name}</a>)}</p>
           </div>
+          <small>
+            Run by Michael Jaurigue of <a href="https://mapdropdigital.com/">MapDrop Digital</a>, which builds websites for small businesses and nonprofits.
+          </small>
         </div>
       </footer>
     </>

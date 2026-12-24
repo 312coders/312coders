@@ -3,8 +3,9 @@ import App from "./App";
 import Blog from "./pages/Blog";
 import GetListed from "./pages/GetListed";
 import Interview from "./pages/Interview";
-import { meetupGuide, type Post } from "./posts";
+import { freeClasses, meetupGuide, type Post } from "./posts";
 import ChicagoCodingMeetups from "./posts/ChicagoCodingMeetups";
+import FreeCodingClasses from "./posts/FreeCodingClasses";
 
 // Each page is built into its own HTML file (see scripts/prerender.mjs).
 // `title` and `description` replace the ones in index.html.
@@ -25,6 +26,12 @@ export const pages: Record<string, PageInfo> = {
     Page: Blog,
     title: "Blog: Chicago coding and tech stories | 312 Coders",
     description: "Guides to Chicago's coding community, plus stories from the local developers and web designers building things here.",
+  },
+  [`blog/${freeClasses.slug}`]: {
+    Page: FreeCodingClasses,
+    title: "Free coding classes in Chicago: 5 real options | 312 Coders",
+    description: "Free ways to learn coding in Chicago: library courses, City Colleges, Per Scholas, i.c.stars and freeCodeCamp. Who qualifies and what it really costs.",
+    post: freeClasses,
   },
   [`blog/${meetupGuide.slug}`]: {
     Page: ChicagoCodingMeetups,

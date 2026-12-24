@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import Dates from "../components/Dates";
 import Layout from "../components/Layout";
 import Signup from "../components/Signup";
 import { groups, upcoming } from "../data/meetups";
@@ -7,13 +7,6 @@ import { meetupGuide as post, niceDate } from ".";
 const anchor = (name: string) => name.toLowerCase().replace(/[^a-z]+/g, "-");
 
 function ChicagoCodingMeetups() {
-  // The built page lists every date. Once it opens in a browser, drop the ones that have passed.
-  const [dates, setDates] = useState(upcoming);
-  useEffect(() => {
-    const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
-    setDates(upcoming.filter((e) => e.date >= today));
-  }, []);
-
   return (
     <Layout>
       <article>
@@ -48,25 +41,7 @@ function ChicagoCodingMeetups() {
           </dl>
         </section>
 
-        {dates.length > 0 && (
-          <section className="dates">
-            <div className="wrap">
-              <h2>Coming up</h2>
-              <ul>
-                {dates.map((e) => (
-                  <li key={e.url}>
-                    <time dateTime={e.date}>{niceDate(e.date, { month: "short", day: "numeric" })}</time>
-                    <div>
-                      <h3><a href={e.url}>{e.what}</a></h3>
-                      <p>{e.group}</p>
-                    </div>
-                    <p>{niceDate(e.date, { weekday: "long" })}, {e.time}<br />{e.where}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
+        <Dates title="Coming up" dates={upcoming} />
 
         <section className="wrap groups">
           <h2>The nine groups</h2>
@@ -101,7 +76,7 @@ function ChicagoCodingMeetups() {
             <div>
               <h2>And then there's us</h2>
               <p className="lead">Full disclosure: we're one of the groups that went quiet. We ran 312 Coders a few years ago, and now we want to start it back up.</p>
-              <p className="lead">It's very casual. We meet up, hang out, and talk about coding and tech. That's the whole plan. Leave your email and we'll tell you when the first one is.</p>
+              <p className="lead">It's very casual. We meet at a brewery every few months, hang out, and talk about coding and tech. That's the whole plan. Leave your email and we'll tell you when the first one is.</p>
             </div>
             <Signup />
           </div>
