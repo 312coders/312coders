@@ -63,10 +63,11 @@ function App() {
       </section>
 
       <section className="latest">
+        <h2 className="wrap">Fresh from the blog</h2>
         <div className="wrap">
           {posts.slice(0, 2).map((p) => (
             <div key={p.slug}>
-              <h2><a href={`/blog/${p.slug}/`}>{p.title}</a></h2>
+              <h3><a href={`/blog/${p.slug}/`}>{p.title}</a></h3>
               <p>{p.summary}</p>
             </div>
           ))}

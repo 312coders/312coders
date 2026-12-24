@@ -24,6 +24,7 @@ const faq = [
   ["Can I teach something or show my project?", <>Please do. It doesn't have to be polished. <a href="mailto:312coders@gmail.com?subject=I%20want%20to%20show%20something">Email us</a> first so we can find you a quiet spot.</>],
   ["Should I bring my laptop?", <>Yes, if you have something to show or work on. You don't need one to hang out.</>],
   ["Can I come alone?", <>Yes. Grab a name tag and say hi. That's what they're for.</>],
+  ["Can I bring a friend?", <>Yeah, for sure. No problem.</>],
   ["How often do you meet?", <>Every few months, at a different brewery or bar. <a href="/#next-event">Leave your email</a> and we'll tell you when the next one is.</>],
   ["Is there a Discord?", <>Not right now. It was a lot to manage, so we keep it to email. If you hit it off with people, swap numbers and keep talking.</>],
   ["Who do you want to interview?", <>Chicago people who make things with code or design. A first project, a side project, something for work: it all counts.</>],
