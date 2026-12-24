@@ -43,12 +43,52 @@ nav a:hover { text-decoration: underline; }
 .signup p { margin-top: 8px; }
 .signup label { display: block; font-weight: 600; margin-top: 16px; }
 .signup .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-.signup input[type="email"] { flex: 1 1 200px; min-height: 48px; padding: 0 14px; font: inherit; color: inherit; background: var(--white); border: 2px solid var(--navy); border-radius: 6px; }
+.signup .input { flex: 1 1 200px; width: auto; }
 .signup .row button { flex: 1 0 auto; }
 .signup .check { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 400; margin-top: 8px; }
 .check input { width: 22px; height: 22px; flex: none; accent-color: var(--red); }
 .note { font-weight: 600; color: #b90023; }
 .note:empty { display: none; }
+
+.input {
+  display: block; width: 100%; min-height: 52px; padding: 12px 14px; font: inherit; color: inherit;
+  background: var(--white); border: 2px solid #7f97a5; border-radius: 6px;
+}
+.input::placeholder { color: #5c7382; opacity: 1; }
+.input:hover, .input:focus { border-color: var(--navy); }
+.input:focus-visible { outline: 4px solid var(--blue); outline-offset: 0; }
+textarea.input { min-height: 112px; resize: vertical; field-sizing: content; }
+
+.form-top { background: var(--blue); padding-block: 16px 132px; }
+.form-body { padding-bottom: 72px; }
+.form-body .wrap { display: grid; gap: 40px; }
+.panel { display: grid; gap: 30px; margin-top: -92px; padding: 28px 22px; background: var(--white); border: 2px solid var(--navy); border-radius: 8px; }
+.panel > button, .panel > .button { justify-self: start; min-height: 56px; padding-inline: 30px; font-size: 1.1rem; }
+.panel h2:focus { outline: 0; }
+.panel .lead { margin: 0; }
+.field { margin: 0; padding: 0; border: 0; }
+.field label, .field legend { display: block; padding: 0; font-weight: 700; font-size: 1.08rem; }
+.field > .input { margin-top: 8px; }
+.optional { font-weight: 400; font-size: .92rem; color: #47606f; }
+.hint { color: #47606f; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.field .chip { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; font-weight: 600; font-size: 1rem; border: 2px solid #7f97a5; border-radius: 6px; cursor: pointer; }
+.chip:hover { border-color: var(--navy); }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip .star { display: none; width: 18px; height: 18px; margin: 0; }
+.chip:has(:checked) { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.chip:has(:checked) .star { display: block; }
+.chip:has(:focus-visible) { outline: 4px solid var(--blue); outline-offset: 2px; }
+
+.form-body aside h2 { font-size: 1.75rem; }
+.card { margin-block: 16px; padding: 24px; background: var(--navy); color: var(--white); border-radius: 8px; overflow-wrap: anywhere; }
+.card h3 { font: 400 1.75rem/1.15 var(--head); }
+.card p { margin-top: 8px; }
+.card .link { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.hidden-card { opacity: .35; }
+.steps { display: grid; gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; padding-left: 48px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: -4px; font: 400 2rem/1.1 var(--head); color: var(--red); }
 
 .pillars { padding-block: 64px; }
 .pillars .wrap { display: grid; gap: 40px; }
@@ -95,6 +135,10 @@ footer a { padding: 10px 0; }
   .hero { padding-block: 24px 72px; }
   .hero .wrap { grid-template-columns: 5fr 6fr; column-gap: 48px; align-items: center; }
   .hero img { grid-column: 2; grid-row: 1 / span 2; height: 100%; object-fit: cover; }
+  .form-top { padding-block: 24px 148px; }
+  .form-body .wrap { grid-template-columns: 7fr 4fr; column-gap: 56px; align-items: start; }
+  .panel { padding: 40px; }
+  .form-body aside { position: sticky; top: 32px; padding-top: 32px; }
   .pillars .wrap { grid-template-columns: repeat(3, 1fr); }
   .sides { grid-template-columns: 1fr 1fr; column-gap: 64px; }
   .places .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: center; }

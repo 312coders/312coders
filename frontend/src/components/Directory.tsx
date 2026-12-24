@@ -1,4 +1,3 @@
-import { PROFILE_FORM_URL } from "../config";
 import { members } from "../data/members";
 
 function Directory() {
@@ -32,11 +31,7 @@ function Directory() {
                 <div><dt>Your work</dt><dd>A link to your portfolio or GitHub</dd></div>
                 <div><dt>Looking for</dt><dd>Freelance, full-time or a project</dd></div>
               </dl>
-              {PROFILE_FORM_URL ? (
-                <a className="button" href={PROFILE_FORM_URL}>Get listed</a>
-              ) : (
-                <a className="button" href="#next-event">Hear when it opens</a>
-              )}
+              <a className="button" href="/get-listed/">Get listed</a>
             </div>
             <div className="hire">
               <h3>If you're hiring</h3>
