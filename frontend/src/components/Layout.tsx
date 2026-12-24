@@ -27,14 +27,13 @@ function Layout({ children }: { children: ReactNode }) {
         <div className="wrap">
           <div className="say-hi">
             <h2>Come say hi</h2>
-            <p>Follow along, or just email us.</p>
+            <p>Follow along and see what we're up to.</p>
             <ul className="socials">
               {socials.map((s) => (
                 <li key={s.name}>
                   <a href={s.url}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icon} /></svg>{s.name}</a>
                 </li>
               ))}
-              <li><a href="mailto:312coders@gmail.com">312coders@gmail.com</a></li>
             </ul>
           </div>
           <nav aria-label="Look around">
