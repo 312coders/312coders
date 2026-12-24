@@ -10,7 +10,7 @@ const find = (pattern) => {
   return `/assets/${file}`;
 };
 const css = readFileSync(`dist${find(/^index-.*\.css$/)}`, "utf8");
-const preload = [/^anton-latin-400.*\.woff2$/, /^figtree-latin-wght.*\.woff2$/]
+const preload = [/^handjet-latin-800.*\.woff2$/, /^figtree-latin-wght.*\.woff2$/]
   .map((p) => `<link rel="preload" href="${find(p)}" as="font" type="font/woff2" crossorigin />`)
   .join("\n    ");
 

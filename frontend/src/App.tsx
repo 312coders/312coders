@@ -1,7 +1,9 @@
+import Decode from "./components/Decode";
 import Directory from "./components/Directory";
 import Layout from "./components/Layout";
 import PlacesMap from "./components/PlacesMap";
 import Signup from "./components/Signup";
+import Skyline from "./components/Skyline";
 import Star from "./components/Star";
 import climbing from "./assets/climbing.webp";
 import group720 from "./assets/group-720.webp";
@@ -10,9 +12,10 @@ import laptops from "./assets/laptops.webp";
 import { posts } from "./posts";
 
 const pillars = [
-  { name: "Connect", text: "Meet other Chicago coders and designers in person. Say what you need, say what you can help with, and see who's in the room." },
-  { name: "Learn", text: "See short demos from members: what they made, the tech they used, and what broke along the way.", link: { url: "/interview/", label: "Built something? Get interviewed" } },
+  { name: "Connect", text: "Meet other Chicago coders and designers in person. Be part of a community where you can ask for help and give some back.", link: { url: "/about/", label: "What a meetup is like" } },
+  { name: "Learn", text: "Watch someone show their project or teach something they know. Or do it yourself.", link: { url: "/interview/", label: "Built something? Get interviewed" } },
   { name: "Build", text: "Work on real projects, get feedback on your portfolio, and find people to make things with." },
+  { name: "Explore", text: "Go bar hopping with us. We pick breweries and bars all over Chicago, so you see more of the city too.", link: { url: "/breweries/", label: "See where we've been" } },
 ];
 
 const photos = [
@@ -26,9 +29,9 @@ function App() {
       <section className="hero">
         <div className="wrap">
           <div>
-            <h1>Code, 312 style</h1>
+            <h1><Decode text="Code, 312 style" /></h1>
             <p className="lead">
-              312 Coders is a very chill Chicago meetup for developers and web designers. We're starting it back up: hang out at a brewery every few months and talk about tech. That's it.
+              312 Coders is a very chill Chicago meetup for people who work with code and tech: developers, web designers, data people, and anyone still learning. We try a different brewery or bar each time, talk about tech, and explore the city while we're at it. We ran it a few years ago, and now we're starting it back up.
             </p>
           </div>
           <img
@@ -42,14 +45,16 @@ function App() {
           />
           <Signup />
         </div>
+        <Skyline />
       </section>
 
       <section className="pillars">
+        <h2 className="wrap">What we're trying to do together</h2>
         <div className="wrap">
           {pillars.map((p) => (
             <div key={p.name}>
               <Star />
-              <h2>{p.name}</h2>
+              <h3><Decode text={p.name} /></h3>
               <p>{p.text}</p>
               {p.link && <p><a href={p.link.url}>{p.link.label}</a></p>}
             </div>

@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
-    "@fontsource/anton": "^5.3.1",
+    "@fontsource/handjet": "^5.3.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
