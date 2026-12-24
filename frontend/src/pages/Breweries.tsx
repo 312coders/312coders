@@ -45,7 +45,7 @@ function Breweries() {
         <div className="wrap">
           <h2>How we score</h2>
           <dl>
-            <div><dt>Four stars, like the flag</dt><dd>Everyone who came gives a score. We show the average.</dd></div>
+            <div><dt>Out of five stars</dt><dd>Anyone who came can give a score. Each card says who it's from.</dd></div>
             <div><dt>Can you work here?</dt><dd>Table space, outlets, wifi, and whether staff mind a laptop.</dd></div>
             <div><dt>And the beer</dt><dd>We're coders, not beer judges. We'll tell you what we liked.</dd></div>
           </dl>

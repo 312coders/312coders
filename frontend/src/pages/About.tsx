@@ -9,16 +9,27 @@ const values = [
   ["Help where you can", "Pass along a job lead, look at someone's code, or introduce two people who should know each other."],
 ];
 
+const flow = [
+  ["Show up when you can", "There's no start bell. Some people will already have a drink."],
+  ["Look for our flag", "It's a little one that says 312 Coders, sitting on a table."],
+  ["Grab a name tag", "Find yours, or write one, and jump into a conversation."],
+  ["Stay for the talk", "Sometimes someone finds a quiet corner and shows us something. Other nights we just hang out."],
+];
+
 const faq = [
+  ["Who is this for?", <>Anyone who works with code or tech, or wants to. Developers, web designers, data people, product people, students, career changers.</>],
   ["Does it cost anything?", <>It's free to come. You just buy your own beer.</>],
   ["Do I have to drink?", <>Nope. Get a soda and hang out. Some places are 21 and over, so check before you come.</>],
   ["Do I need to be good at coding?", <>No. New people, designers and longtime developers are all welcome.</>],
+  ["Can I teach something or show my project?", <>Please do. It doesn't have to be polished. <a href="mailto:312coders@gmail.com?subject=I%20want%20to%20show%20something">Email us</a> first so we can find you a quiet spot.</>],
+  ["Should I bring my laptop?", <>Yes, if you have something to show or work on. You don't need one to hang out.</>],
   ["Can I come alone?", <>Yes. Grab a name tag and say hi. That's what they're for.</>],
   ["How often do you meet?", <>Every few months, at a different brewery or bar. <a href="/#next-event">Leave your email</a> and we'll tell you when the next one is.</>],
+  ["Is there a Discord?", <>Not right now. It was a lot to manage, so we keep it to email. If you hit it off with people, swap numbers and keep talking.</>],
   ["Who do you want to interview?", <>Chicago people who make things with code or design. A first project, a side project, something for work: it all counts.</>],
   ["How do the interviews work?", <>You <a href="/interview/">answer a few questions</a>. We write it up in your words and only fix the grammar. You read it first, and nothing goes up until you say yes.</>],
   ["Can you help me find work?", <>We'll try. You can <a href="/get-listed/">get listed</a> so people hiring in Chicago can see what you do.</>],
-  ["Can I help out?", <>Yes, please. Volunteers keep this going. If you'd like to write, help with the site or social media, or pick our next spot, <a href="mailto:312coders@gmail.com?subject=I%20want%20to%20help%20out">email us</a>.</>],
+  ["Can I help out?", <>Yes, please. We want this to be run by the community. If you'd like to write, help with the site or social media, host a night, or pick our next spot, <a href="mailto:312coders@gmail.com?subject=I%20want%20to%20help%20out">email us</a>.</>],
 ] as const;
 
 function About() {
@@ -33,6 +44,12 @@ function About() {
             </p>
           </div>
           <img src={group} alt="A big group of 312 Coders members at a meetup" width="1170" height="780" />
+        </div>
+      </section>
+      <section className="flow">
+        <div className="wrap">
+          <h2>How the night goes</h2>
+          <ol className="steps">{flow.map(([name, text]) => <li key={name}><strong>{name}</strong> {text}</li>)}</ol>
         </div>
       </section>
       <section className="picks">

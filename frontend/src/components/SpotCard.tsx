@@ -21,23 +21,28 @@ function SpotCard({ place }: { place: Place }) {
       {place.pick && <p><strong>{place.pick.by}'s pick:</strong> {place.pick.beer}</p>}
       {r && (
         <>
-          {SAMPLE && <p className="sample">Example scores, not real ones</p>}
-          <p className="rating" role="img" aria-label={`${r.stars} out of 4 stars`}>
-            {[0, 1, 2, 3].map((i) => (
-              <span key={i} style={{ "--fill": `${Math.min(1, Math.max(0, r.stars - i)) * 100}%` } as React.CSSProperties}><Star /><Star /></span>
-            ))}
-          </p>
-          <p className="can-work">Can you work here? <strong>{r.canWork ? "Yes" : "No"}</strong></p>
-          <dl className="meters">
-            {meters.map(([key, label]) => (
-              <div key={key}>
-                <dt>{label}</dt>
-                <dd>{r[key]}%</dd>
-                <i aria-hidden="true"><b style={{ width: `${r[key]}%` }} /></i>
-              </div>
-            ))}
-          </dl>
-          {r.quotes.map((q) => <blockquote key={q.text}><p>{q.text}</p><cite>{q.by}</cite></blockquote>)}
+          <div className="rating">
+            <span className="stars" role="img" aria-label={`${r.stars} out of 5 stars`}>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <span key={i} style={{ "--fill": `${Math.min(1, Math.max(0, r.stars - i)) * 100}%` } as React.CSSProperties}><Star /><Star /></span>
+              ))}
+            </span>
+            <span>{r.stars} out of 5, from {r.by}</span>
+          </div>
+          {SAMPLE && <p className="sample">Below is an example, not real scores</p>}
+          {r.canWork !== undefined && <p className="can-work">Can you work here? <strong>{r.canWork ? "Yes" : "No"}</strong></p>}
+          {r.scores && (
+            <dl className="meters">
+              {meters.map(([key, label]) => (
+                <div key={key}>
+                  <dt>{label}</dt>
+                  <dd>{r.scores![key]}%</dd>
+                  <i aria-hidden="true"><b style={{ width: `${r.scores![key]}%` }} /></i>
+                </div>
+              ))}
+            </dl>
+          )}
+          {r.quotes?.map((q) => <blockquote key={q.text}><p>{q.text}</p><cite>{q.by}</cite></blockquote>)}
           {r.treated && <p className="hint">They treated us to a round. The scores are still ours.</p>}
         </>
       )}

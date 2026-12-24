@@ -13,7 +13,7 @@ import { posts } from "./posts";
 
 const pillars = [
   { name: "Connect", text: "Meet other Chicago coders and designers in person. Be part of a community where you can ask for help and give some back.", link: { url: "/about/", label: "What a meetup is like" } },
-  { name: "Learn", text: "See short demos from members: what they made, the tech they used, and what broke along the way.", link: { url: "/interview/", label: "Built something? Get interviewed" } },
+  { name: "Learn", text: "Watch someone show their project or teach something they know. Or do it yourself.", link: { url: "/interview/", label: "Built something? Get interviewed" } },
   { name: "Build", text: "Work on real projects, get feedback on your portfolio, and find people to make things with." },
   { name: "Explore", text: "Go bar hopping with us. We pick breweries and bars all over Chicago, so you see more of the city too.", link: { url: "/breweries/", label: "See where we've been" } },
 ];
@@ -31,7 +31,7 @@ function App() {
           <div>
             <h1><Decode text="Code, 312 style" /></h1>
             <p className="lead">
-              312 Coders is a very chill Chicago meetup for developers and web designers. We try a different brewery or bar each time, talk about tech, and explore the city while we're at it. We ran it a few years ago, and now we're starting it back up.
+              312 Coders is a very chill Chicago meetup for people who work with code and tech: developers, web designers, data people, and anyone still learning. We try a different brewery or bar each time, talk about tech, and explore the city while we're at it. We ran it a few years ago, and now we're starting it back up.
             </p>
           </div>
           <img
