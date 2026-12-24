@@ -100,7 +100,8 @@ function ChicagoCodingMeetups() {
           <div className="wrap">
             <div>
               <h2>And then there's us</h2>
-              <p className="lead">312 Coders is a casual meetup for Chicago developers and web designers. We show what we're building, eat something, and help each other find work.</p>
+              <p className="lead">Full disclosure: we're one of the groups that went quiet. We ran 312 Coders a few years ago, and now we want to start it back up.</p>
+              <p className="lead">It's very casual. We meet up, hang out, and talk about coding and tech. That's the whole plan. Leave your email and we'll tell you when the first one is.</p>
             </div>
             <Signup />
           </div>
