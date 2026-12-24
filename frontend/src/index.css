@@ -47,6 +47,7 @@ nav a:hover { text-decoration: underline; }
 .signup .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .signup .input { flex: 1 1 200px; width: auto; }
 .signup .row button { flex: 1 0 auto; }
+.trap { position: absolute; left: -9999px; }
 .signup .check { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 400; margin-top: 8px; }
 .check input { width: 22px; height: 22px; flex: none; accent-color: var(--red); }
 .note { font-weight: 600; color: #b90023; }
