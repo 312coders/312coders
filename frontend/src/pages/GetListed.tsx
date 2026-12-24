@@ -28,6 +28,7 @@ function GetListed() {
             <h3>{text("name") || "Your name"}</h3>
             <p>{text("does") || "What you do"}</p>
             <p>{text("tools") || "The tools you like"}</p>
+            {text("loves") && <p><b>Loves</b> {text("loves")}</p>}
             <p><b>Looking for</b> {looking || "work, or people to build with"}</p>
             <p className="link">{text("link") || "Your link"}</p>
           </div>
@@ -39,6 +40,7 @@ function GetListed() {
       <TextField name="email" label="Your email" hint="Only so we can reach you." type="email" required autoComplete="email" />
       <TextField name="does" label="What do you do?" required placeholder="Front-end developer, web designer, learning Python" />
       <TextField name="tools" label="What tools or languages do you use?" placeholder="React, Figma, WordPress" />
+      <TextField name="loves" label="What do you love working on?" placeholder="Small business sites, data puzzles, games" />
       <TextField name="link" label="Where can people see your work?" hint="Your portfolio, GitHub or LinkedIn." required inputMode="url" />
       <Choices name="looking" label="What are you looking for?" many required other options={["Freelance work", "A full-time job", "Part-time work", "People to build with"]} />
       {wantsOther && <TextField name="looking.other" label="What else are you looking for?" required />}
