@@ -25,10 +25,10 @@ export interface Place {
 
 export const places: Place[] = [
   { name: "Revolution Brewing Taproom", about: "Chicago's largest independent brewery. The taproom is inside the brewery itself.", pick: { beer: "Anti-Hero, the green one", by: "Michael" }, review: { stars: 5, by: "Michael", canWork: true, canTalk: true }, mark: "RB", address: "3340 N Kedzie Ave", url: "https://revbrew.com/visit/brewery", lat: 41.9428, lng: -87.7083 },
-  { name: "Metropolitan Brewing", about: "Known for its German-style lagers. It closed in 2023.", mark: "MB", address: "3057 N Rockwell St", closed: true, lat: 41.9362, lng: -87.6943 },
-  { name: "Navigator Taproom", about: "You poured your own beer from a wall of taps. It has closed.", mark: "NT", address: "2211 N Milwaukee Ave", closed: true, lat: 41.9214, lng: -87.6975 },
+  { name: "Metropolitan Brewing", review: { stars: 4.6, by: "Michael", canWork: true, canTalk: true, quotes: [{ text: "The beer's really yummy. Ambiance was great. They're closed down now, so that's kind of sad.", by: "Michael" }] }, about: "Known for its German-style lagers. It closed in 2023.", mark: "MB", address: "3057 N Rockwell St", closed: true, lat: 41.9362, lng: -87.6943 },
+  { name: "Navigator Taproom", review: { stars: 4.5, by: "Michael" }, about: "You poured your own beer from a wall of taps. It has closed.", mark: "NT", address: "2211 N Milwaukee Ave", closed: true, lat: 41.9214, lng: -87.6975 },
   { name: "Ravinia Brewing Company", about: "A Logan Square taproom that also did tacos. It closed in 2024.", mark: "RV", address: "2601 W Diversey Ave", closed: true, lat: 41.9319, lng: -87.6969 },
-  { name: "Sleeping Village", about: "A bar and live music venue on Belmont.", mark: "SV", address: "3734 W Belmont Ave", url: "https://sleeping-village.com/", lat: 41.9395, lng: -87.7219 },
+  { name: "Sleeping Village", about: "A bar and live music venue on Belmont. Michael says it was nice.", mark: "SV", address: "3734 W Belmont Ave", url: "https://sleeping-village.com/", lat: 41.9395, lng: -87.7219 },
   { name: "Pilot Project Brewing", about: "A brewery that helps new beer brands get off the ground.", mark: "PP", address: "2140 N Milwaukee Ave", url: "https://www.pilotprojectbrewing.com/", lat: 41.919956, lng: -87.6928755 },
   { name: "Off Color Brewing, The Mousetrap", about: "Off Color's taproom, with beer styles you don't see everywhere.", mark: "OC", address: "1460 N Kingsbury St", url: "https://www.offcolorbrewing.com/", lat: 41.907476, lng: -87.651148 },
   { name: "Hop Butcher For The World", about: "A small taproom from a brewery known for its hazy IPAs.", mark: "HB", address: "4257 N Lincoln Ave", url: "https://www.hopbutcher.com/", lat: 41.95937, lng: -87.682137 },
