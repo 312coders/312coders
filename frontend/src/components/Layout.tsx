@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
-import { crew } from "../data/crew";
 import { socials } from "../data/socials";
 import logo from "../assets/logo.webp";
+import Crew from "./Crew";
 import Star from "./Star";
 
 function Layout({ children }: { children: ReactNode }) {
@@ -51,7 +51,7 @@ function Layout({ children }: { children: ReactNode }) {
           </nav>
           <div className="started">
             <h3>People who got this going</h3>
-            {crew.map((c) => <a key={c.name} href={c.url}>{c.name}</a>)}
+            <Crew />
           </div>
           <p className="binary" role="img" aria-label="312 in binary is 100111000">
             <span>312 =</span> {[..."100111000"].map((d, i) => <b key={i}>{d}</b>)}
