@@ -10,6 +10,7 @@ function Layout({ children }: { children: ReactNode }) {
           <a href="/" className="home" aria-label="312 Coders, home"><img src={logo} alt="312 Coders" width="152" height="153" /></a>
           <nav aria-label="Main">
             <a href="/#next-event">Next event</a>
+            <a href="/about/" className="wide-only">About</a>
             <a href="/#directory">Hire local</a>
             <a href="/breweries/" className="wide-only">Breweries</a>
             <a href="/blog/">Blog</a>
@@ -25,6 +26,7 @@ function Layout({ children }: { children: ReactNode }) {
             <h2>Come say hi</h2>
             <p>
               <a href="/#next-event">Get the next invite</a>
+              <a href="/about/">About and FAQ</a>
               <a href="/get-listed/">Get listed</a>
               <a href="/interview/">Get interviewed</a>
               <a href="/breweries/">Breweries</a>

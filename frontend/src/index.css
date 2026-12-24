@@ -159,6 +159,19 @@ dt { font-weight: 700; }
 .coasters button:hover { background: none; text-decoration: underline; }
 .coaster-section h2 + .coasters .coaster { background: #dbe4e9; box-shadow: none; border-style: dashed; }
 @media (prefers-reduced-motion: no-preference) { .coasters button:hover .coaster { transform: rotate(-14deg) scale(1.05); } }
+.off { margin-top: 28px; }
+.faq { padding-block: 56px; background: #e3f4fb; }
+.faq .wrap { display: grid; gap: 20px; }
+.faq details { border-top: 2px solid var(--navy); }
+.faq details:last-child { border-bottom: 2px solid var(--navy); }
+.faq summary { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px; font-weight: 700; font-size: 1.15rem; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+/* 0 when closed, 1 when open */
+.faq summary::after { content: "0" / ""; font: var(--head-weight) 1.6rem/1.1 var(--head); color: var(--red); }
+.faq details[open] summary::after { content: "1" / ""; }
+.faq details p { padding-bottom: 20px; max-width: 38em; }
+.crew { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.crew a { display: inline-block; padding-block: 10px; font-weight: 600; }
 .scoring { background: #e3f4fb; }
 dialog { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 8px; background: var(--white); color: var(--navy); }
 dialog::backdrop { background: rgb(11 37 54 / .7); }
@@ -250,6 +263,7 @@ footer small { font-size: .95rem; }
   .sides { grid-template-columns: 1fr 1fr; column-gap: 64px; }
   .places .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: center; }
   .places .now { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: start; }
+  .faq .wrap { grid-template-columns: 4fr 7fr; column-gap: 48px; }
   .coasters { grid-template-columns: repeat(5, 1fr); }
   .coasters .coaster { width: 132px; }
   .latest .wrap { grid-template-columns: 1fr 1fr; column-gap: 56px; }
