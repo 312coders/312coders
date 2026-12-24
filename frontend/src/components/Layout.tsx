@@ -1,6 +1,8 @@
 import { ReactNode } from "react";
-import { crew } from "../data/crew";
+import { socials } from "../data/socials";
 import logo from "../assets/logo.webp";
+import Crew from "./Crew";
+import Star from "./Star";
 
 function Layout({ children }: { children: ReactNode }) {
   return (
@@ -20,28 +22,42 @@ function Layout({ children }: { children: ReactNode }) {
 
       <main id="top">{children}</main>
 
+      <div className="flag" aria-hidden="true">{[0, 1, 2, 3].map((i) => <Star key={i} />)}</div>
       <footer>
         <div className="wrap">
-          <div>
+          <div className="say-hi">
             <h2>Come say hi</h2>
-            <p>
-              <a href="/#next-event">Get the next invite</a>
-              <a href="/about/">About and FAQ</a>
-              <a href="/get-listed/">Get listed</a>
-              <a href="/interview/">Get interviewed</a>
-              <a href="/breweries/">Breweries</a>
-              <a href="/blog/">Blog</a>
-              <a href="https://www.instagram.com/312coders">Instagram</a>
-              <a href="https://github.com/312coders">GitHub</a>
-            </p>
+            <p>Follow along and see what we're up to.</p>
+            <ul className="socials">
+              {socials.map((s) => (
+                <li key={s.name}>
+                  <a href={s.url}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icon} /></svg>{s.name}</a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div>
+          <nav aria-label="Look around">
+            <h3>Look around</h3>
+            <a href="/about/">About and FAQ</a>
+            <a href="/breweries/">Breweries</a>
+            <a href="/blog/">Blog</a>
+          </nav>
+          <nav aria-label="Join in">
+            <h3>Join in</h3>
+            <a href="/#next-event">Get the next invite</a>
+            <a href="/interview/">Get interviewed</a>
+            <a href="/get-listed/">Get listed</a>
+            <a href="/breweries/#invite-us">Invite us to your place</a>
+          </nav>
+          <div className="started">
             <h3>People who got this going</h3>
-            <p>{crew.map((c) => <a key={c.name} href={c.url}>{c.name}</a>)}</p>
+            <Crew />
           </div>
+          <p className="binary" role="img" aria-label="312 in binary is 100111000">
+            <span>312 =</span> {[..."100111000"].map((d, i) => <b key={i}>{d}</b>)}
+          </p>
           <small>
             Run by Michael Jaurigue of <a href="https://mapdropdigital.com/">MapDrop Digital</a>, which builds websites for small businesses and nonprofits.
-            <span className="ps">P.S. 312 in binary is 100111000.</span>
           </small>
         </div>
       </footer>

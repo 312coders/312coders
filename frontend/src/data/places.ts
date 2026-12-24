@@ -1,3 +1,8 @@
+import metropolitan from "../assets/spots/metropolitan.webp";
+import navigator from "../assets/spots/navigator.webp";
+import ravinia from "../assets/spots/ravinia.webp";
+import forbiddenRoot from "../assets/spots/forbidden-root.webp";
+import shortFuse from "../assets/spots/short-fuse.webp";
 import revolution from "../assets/spots/revolution.webp";
 import sleepingVillage from "../assets/spots/sleeping-village.webp";
 import pilotProject from "../assets/spots/pilot-project.webp";
@@ -41,9 +46,9 @@ export interface Place {
 
 export const places: Place[] = [
   { name: "Revolution Brewing Taproom", logo: revolution, about: "Chicago's largest independent brewery. The taproom is inside the brewery itself.", pick: { beer: "Anti-Hero, the green one", by: "Michael" }, review: { stars: 5, by: "Michael", canWork: true, canTalk: true }, mark: "RB", address: "3340 N Kedzie Ave", url: "https://revbrew.com/visit/brewery", lat: 41.9428, lng: -87.7083 },
-  { name: "Metropolitan Brewing", review: { stars: 4.3, by: "Michael", canWork: true, canTalk: true, quotes: [{ text: "The beer's really yummy. Ambiance was great. They're closed down now, so that's kind of sad.", by: "Michael" }] }, about: "Known for its German-style lagers. It closed in 2023.", mark: "MB", address: "3057 N Rockwell St", closed: true, lat: 41.9362, lng: -87.6943 },
-  { name: "Navigator Taproom", review: { stars: 4.4, by: "Michael" }, about: "You poured your own beer from a wall of taps. It has closed.", mark: "NT", address: "2211 N Milwaukee Ave", closed: true, lat: 41.9214, lng: -87.6975 },
-  { name: "Ravinia Brewing Company", review: { stars: 4.3, by: "Michael" }, about: "A Logan Square taproom that also did tacos. It closed in 2024.", mark: "RV", address: "2601 W Diversey Ave", closed: true, lat: 41.9319, lng: -87.6969 },
+  { name: "Metropolitan Brewing", logo: metropolitan, review: { stars: 4.3, by: "Michael", canWork: true, canTalk: true, quotes: [{ text: "The beer's really yummy. Ambiance was great. They're closed down now, so that's kind of sad.", by: "Michael" }] }, about: "Known for its German-style lagers. It closed in 2023.", mark: "MB", address: "3057 N Rockwell St", closed: true, lat: 41.9362, lng: -87.6943 },
+  { name: "Navigator Taproom", logo: navigator, review: { stars: 4.4, by: "Michael" }, about: "You poured your own beer from a wall of taps. It has closed.", mark: "NT", address: "2211 N Milwaukee Ave", closed: true, lat: 41.9214, lng: -87.6975 },
+  { name: "Ravinia Brewing Company", logo: ravinia, review: { stars: 4.3, by: "Michael" }, about: "A Logan Square taproom that also did tacos. It was renamed Steep Ravine, and this spot closed in 2024.", mark: "RV", address: "2601 W Diversey Ave", closed: true, lat: 41.9319, lng: -87.6969 },
   { name: "Sleeping Village", logo: sleepingVillage, review: { stars: 4.4, by: "Michael", quotes: [{ text: "It was nice.", by: "Michael" }] }, about: "A bar and live music venue on Belmont.", mark: "SV", address: "3734 W Belmont Ave", url: "https://sleeping-village.com/", lat: 41.9395, lng: -87.7219 },
   { name: "Pilot Project Brewing", logo: pilotProject, review: { stars: 4.4, by: "Michael", quotes: [{ text: "Really nice.", by: "Michael" }] }, about: "A brewery that helps new beer brands get off the ground.", mark: "PP", address: "2140 N Milwaukee Ave", url: "https://www.pilotprojectbrewing.com/", lat: 41.919956, lng: -87.6928755 },
   { name: "Off Color Brewing, The Mousetrap", logo: offColor, review: { stars: 4.8, by: "Michael", quotes: [{ text: "Super nice.", by: "Michael" }] }, about: "Off Color's taproom, with beer styles you don't see everywhere.", mark: "OC", address: "1460 N Kingsbury St", url: "https://www.offcolorbrewing.com/", lat: 41.907476, lng: -87.651148 },
@@ -57,8 +62,8 @@ export const places: Place[] = [
   { name: "ERIS Brewery and Cider House", logo: eris, review: { stars: 4.4, by: "Michael", rough: true }, about: "A brewpub that makes its own cider as well as beer.", mark: "ER", address: "4240 W Irving Park Rd", url: "https://www.erischicago.com/", lat: 41.9538493, lng: -87.7342629 },
   { name: "Maplewood Brewery", logo: maplewood, review: { stars: 4.4, by: "Michael", rough: true }, about: "A brewery and distillery, with food too.", mark: "MW", address: "2717 N Maplewood Ave", url: "https://maplewoodbrew.com/", lat: 41.9308446, lng: -87.6911398 },
   { name: "Burning Bush Brewery", logo: burningBush, review: { stars: 4.4, by: "Michael", rough: true }, about: "A brewery with a patio by the river.", mark: "BU", address: "4014 N Rockwell St", url: "https://www.burningbushbrewery.com/", lat: 41.9545903, lng: -87.6934383 },
-  { name: "Cultivate by Forbidden Root", review: { stars: 4.4, by: "Michael", rough: true }, about: "A brewpub that brewed with herbs, flowers and spices. It has closed.", mark: "CU", address: "4710 N Ravenswood Ave", closed: true, lat: 41.9676024, lng: -87.6749325 },
+  { name: "Cultivate by Forbidden Root", logo: forbiddenRoot, review: { stars: 4.4, by: "Michael", rough: true }, about: "A brewpub that brewed with herbs, flowers and spices. It has closed.", mark: "CU", address: "4710 N Ravenswood Ave", closed: true, lat: 41.9676024, lng: -87.6749325 },
   { name: "Good Times Brewery", logo: goodTimes, review: { stars: 4.4, by: "Michael", rough: true }, about: "A brewpub on Broadway with a full kitchen.", mark: "GT", address: "3827 N Broadway", url: "https://gtbchicago.com/", lat: 41.952175, lng: -87.649559 },
   // Out by O'Hare, off the left edge of the map
-  { name: "Short Fuse Brewing", review: { stars: 4.4, by: "Michael", rough: true }, about: "Beer and barbecue out by O'Hare. It closed in 2026.", mark: "SF", address: "5000 N River Rd, Schiller Park", closed: true, lat: 41.96989, lng: -87.86227 },
+  { name: "Short Fuse Brewing", logo: shortFuse, review: { stars: 4.4, by: "Michael", rough: true }, about: "Beer and barbecue out by O'Hare. It closed in 2026.", mark: "SF", address: "5000 N River Rd, Schiller Park", closed: true, lat: 41.96989, lng: -87.86227 },
 ];
