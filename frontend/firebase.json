@@ -8,11 +8,6 @@
     ],
     "redirects": [
       {
-        "source": "/about",
-        "destination": "/",
-        "type": 301
-      },
-      {
         "source": "/community",
         "destination": "/",
         "type": 301
