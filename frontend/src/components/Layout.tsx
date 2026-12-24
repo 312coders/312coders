@@ -59,7 +59,7 @@ function Layout({ children }: { children: ReactNode }) {
           </p>
           <p className="est">Est. 2023 in Chicago</p>
           <small>
-            Website managed by Michael Jaurigue of <a href="https://mapdropdigital.com/">MapDrop Digital</a>, which builds websites for small businesses and nonprofits.
+            Site made in Chicago by Michael Jaurigue of <a href="https://mapdropdigital.com/">MapDrop Digital</a>.
           </small>
         </div>
       </footer>
