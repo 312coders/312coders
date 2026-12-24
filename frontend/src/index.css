@@ -247,6 +247,8 @@ footer nav a:hover, .started a:hover { text-decoration: underline; }
 .socials a:hover { color: var(--navy); background: var(--blue); }
 .socials svg { width: 22px; height: 22px; fill: currentColor; }
 .crew { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 20px 16px; margin-top: 12px; list-style: none; }
+.shout { margin-top: 24px; }
+.started .shout a { display: inline; padding: 0; text-decoration: underline; }
 .face { position: relative; display: grid; place-items: center; width: 80px; height: 80px; padding: 0; overflow: hidden; background: #14394f; border: 0; border-radius: 6px; }
 button.face { cursor: pointer; }
 .face img { position: absolute; inset: 0; width: 80px; height: 80px; }
